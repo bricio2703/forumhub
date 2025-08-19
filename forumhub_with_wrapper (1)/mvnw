@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+MVN_VERSION=3.9.6
+BASE_DIR="$(cd "$(dirname "$0")" && pwd)"
+MAVEN_DIR="$BASE_DIR/.mvn/apache-maven-$MVN_VERSION"
+if [ ! -x "$MAVEN_DIR/bin/mvn" ]; then
+  echo "Maven not found locally. Downloading Apache Maven $MVN_VERSION..."
+  TMP_ZIP="$(mktemp -t maven-XXXX).zip"
+  if command -v curl >/dev/null 2>&1; then
+    curl -L -o "$TMP_ZIP" "https://archive.apache.org/dist/maven/maven-3/$MVN_VERSION/binaries/apache-maven-$MVN_VERSION-bin.zip"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -O "$TMP_ZIP" "https://archive.apache.org/dist/maven/maven-3/$MVN_VERSION/binaries/apache-maven-$MVN_VERSION-bin.zip"
+  else
+    echo "Erro: nem curl nem wget estão disponíveis. Instale um deles ou instale o Maven localmente."
+    exit 1
+  fi
+  mkdir -p "$BASE_DIR/.mvn"
+  unzip -q "$TMP_ZIP" -d "$BASE_DIR/.mvn"
+  rm -f "$TMP_ZIP"
+  echo "Maven $MVN_VERSION instalado em $MAVEN_DIR"
+fi
+exec "$MAVEN_DIR/bin/mvn" "$@"

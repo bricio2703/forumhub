@@ -1,0 +1,8 @@
+com/example/forumhub/service/TopicService.class
+com/example/forumhub/security/SecurityConfig.class
+com/example/forumhub/ForumhubApplication.class
+com/example/forumhub/repository/TopicRepository.class
+com/example/forumhub/controller/TopicController.class
+com/example/forumhub/domain/Topic$TopicBuilder.class
+com/example/forumhub/domain/Topic.class
+com/example/forumhub/dto/TopicCreateDTO.class
